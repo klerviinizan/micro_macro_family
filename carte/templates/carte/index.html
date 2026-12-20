@@ -17,7 +17,7 @@
 </header>
 
 <main class="scene">
-  <div id="vue" class="vue" data-src="{% static 'carte/brest.svg' %}" tabindex="0"
+  <div id="vue" class="vue" data-src="{% static carte %}" tabindex="0"
        aria-label="Carte de Brest. Glissez pour vous déplacer, molette ou pincement pour zoomer.">
     <div id="plan" class="plan">
       <p class="chargement">Chargement de la carte…</p>
@@ -33,17 +33,28 @@
   <aside id="liste" class="liste" hidden>
     <h2>À trouver</h2>
     <ol>
-      {% for s in scenes %}
+      {% for e in enigmes %}
       <li>
-        <strong>{{ s.titre }}</strong>
-        <span class="indice">{{ s.indice }}</span>
-        <button class="lien" data-x="{{ s.x }}" data-y="{{ s.y }}">Voir la solution</button>
+        <button class="enigme" data-titre="{{ e.titre }}" data-indice="{{ e.indice }}"
+                data-image="{% static e.solution %}"
+                {% if e.x is not None and e.y is not None %}data-x="{{ e.x }}" data-y="{{ e.y }}"{% endif %}>
+          <strong>{{ e.titre }}</strong>
+          <span class="indice">{{ e.indice }}</span>
+        </button>
       </li>
       {% endfor %}
     </ol>
-    <p class="aide">Glissez pour vous déplacer, molette ou deux doigts pour zoomer.</p>
+    <p class="aide">Cliquez sur une énigme pour voir sa solution.</p>
   </aside>
 </main>
+
+<dialog id="fiche" class="fiche" aria-labelledby="fiche-titre">
+  <button class="fermer" id="fiche-fermer" aria-label="Fermer">×</button>
+  <h2 id="fiche-titre"></h2>
+  <p id="fiche-indice" class="indice"></p>
+  <img id="fiche-image" alt="">
+  <button class="bouton" id="fiche-carte">Voir sur la carte</button>
+</dialog>
 
 <script src="{% static 'carte/carte.js' %}"></script>
 </body>

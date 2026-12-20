@@ -1,10 +1,10 @@
 // Visionneuse : déplacement à la souris / au doigt, zoom molette / pincement / boutons.
 (function () {
-  const W = 2400, H = 1400, ZMAX = 8;
+  const ZMAX = 8;
+  let W = 2400, H = 1400; // remplacés par la vraie taille de la carte au chargement
   const vue = document.getElementById("vue");
   const plan = document.getElementById("plan");
   let x = 0, y = 0, z = 1, zmin = 0.2;
-  let svg = null;
 
   function limiter() {
     const vw = vue.clientWidth, vh = vue.clientHeight;
@@ -100,26 +100,44 @@
     btnListe.setAttribute("aria-expanded", String(!liste.hidden));
   };
 
-  // « Voir la solution » : on zoome dessus et on l'entoure.
+  // Clic sur une énigme : une fiche s'ouvre avec le nom et l'image de la solution.
+  const fiche = document.getElementById("fiche");
+  const btnCarte = document.getElementById("fiche-carte");
+  let cible = null;
   liste.addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-x]");
-    if (!b || !svg) return;
-    const sx = +b.dataset.x, sy = +b.dataset.y;
+    const b = e.target.closest("button.enigme");
+    if (!b) return;
+    document.getElementById("fiche-titre").textContent = b.dataset.titre;
+    document.getElementById("fiche-indice").textContent = b.dataset.indice;
+    const img = document.getElementById("fiche-image");
+    img.src = b.dataset.image;
+    img.alt = "Solution : " + b.dataset.titre;
+    cible = b.dataset.x !== undefined ? [+b.dataset.x, +b.dataset.y] : null;
+    btnCarte.hidden = !cible;
+    fiche.showModal();
+  });
+  document.getElementById("fiche-fermer").onclick = () => fiche.close();
+  fiche.addEventListener("click", (e) => { if (e.target === fiche) fiche.close(); }); // clic à côté
+
+  // « Voir sur la carte » : on ferme la fiche, on zoome dessus et on l'entoure.
+  btnCarte.onclick = () => {
+    if (!cible) return;
+    const [sx, sy] = cible;
+    fiche.close();
     z = Math.max(zmin, 3);
     x = vue.clientWidth / 2 - sx * z;
     y = vue.clientHeight / 2 - sy * z;
     appliquer();
-    let rond = svg.querySelector("#repere");
+    let rond = plan.querySelector(".repere");
     if (!rond) {
-      rond = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-      rond.id = "repere"; rond.setAttribute("class", "repere"); rond.setAttribute("r", "70");
-      svg.appendChild(rond);
+      rond = document.createElement("div");
+      rond.className = "repere";
+      plan.appendChild(rond);
     }
-    rond.setAttribute("cx", sx); rond.setAttribute("cy", sy);
-    if (window.matchMedia("(max-width: 700px)").matches) {
-      liste.hidden = true; btnListe.setAttribute("aria-expanded", "false");
-    }
-  });
+    rond.style.left = sx + "px";
+    rond.style.top = sy + "px";
+    liste.hidden = true; btnListe.setAttribute("aria-expanded", "false");
+  };
 
   window.addEventListener("resize", () => {
     const etaitTout = z <= zmin + 1e-6;
@@ -128,17 +146,37 @@
     appliquer();
   });
 
-  // Chargement de la carte (SVG insérée dans la page pour garder les polices)
-  fetch(vue.dataset.src)
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then((texte) => {
-      plan.innerHTML = texte;
-      svg = plan.querySelector("svg");
-      toutVoir();
-      // Écran en hauteur (téléphone) : on part d'une carte qui remplit la hauteur.
-      if (vue.clientHeight > vue.clientWidth) zoomer(vue.clientHeight / H / z, ...centreEcran());
-    })
-    .catch(() => { plan.innerHTML = '<p class="chargement">Impossible de charger la carte.</p>'; });
+  // Chargement de la carte : une image SVG est insérée dans la page (pour garder
+  // les polices), une image PNG / JPG est affichée telle quelle.
+  function carteChargee(largeur, hauteur) {
+    W = largeur; H = hauteur;
+    plan.style.width = W + "px";
+    plan.style.height = H + "px";
+    toutVoir();
+    // Écran en hauteur (téléphone) : on part d'une carte qui remplit la hauteur.
+    if (vue.clientHeight > vue.clientWidth) zoomer(vue.clientHeight / H / z, ...centreEcran());
+  }
+  function erreur() { plan.innerHTML = '<p class="chargement">Impossible de charger la carte.</p>'; }
+
+  const src = vue.dataset.src;
+  if (/\.svg(\?|$)/i.test(src)) {
+    fetch(src)
+      .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then((texte) => {
+        plan.innerHTML = texte;
+        const svg = plan.querySelector("svg");
+        const vb = svg.viewBox.baseVal;
+        carteChargee(vb && vb.width ? vb.width : 2400, vb && vb.height ? vb.height : 1400);
+      })
+      .catch(erreur);
+  } else {
+    const img = new Image();
+    img.alt = "Carte à fouiller du regard";
+    img.draggable = false;
+    img.onload = () => { plan.innerHTML = ""; plan.appendChild(img); carteChargee(img.naturalWidth, img.naturalHeight); };
+    img.onerror = erreur;
+    img.src = src;
+  }
 
   toutVoir();
 })();
