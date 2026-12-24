@@ -51,6 +51,6 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
-STORAGES = {
-    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
-}
+# Les images et scripts sont servis directement depuis carte/static/ : ce qu'on voit
+# est toujours la dernière version, même sans relancer collectstatic en local.
+WHITENOISE_USE_FINDERS = True

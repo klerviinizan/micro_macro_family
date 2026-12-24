@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Brest à la loupe : les enquêtes</title>
+<meta name="claude:search" content="Jeu d'enquête cherche-et-trouve sur une grande carte isométrique de Brest en noir et blanc, dans l'esprit de MicroMacro. On zoome sur les personnages et l'intérieur des maisons pour résoudre vingt-quatre affaires de plus en plus folles : crêpe empoisonnée, casse par les égouts, pompier pyromane, évadés de prison, trophée de cavaliers king charles volé, moutons de contrebande au tournoi de Catan, amende dans le train, fantôme du château, homard en fuite, baleine dans la Penfeld, ovni, complot de goélands.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="carte/static/enquetes/enquetes.css">
+</head>
+<body>
+<header class="entete"><h1>BREST <span>à la loupe</span> : les enquêtes</h1></header>
+<main class="jeu" id="jeu" data-base="carte/static/enquetes/">
+  <div class="scene">
+    <div id="vue" class="vue" tabindex="0" role="application" aria-label="Carte de la ville. Glisse pour te déplacer, molette ou pincement pour zoomer, touche un endroit pour répondre.">
+      <div id="plan" class="plan"></div>
+    </div>
+    <p class="rappel" id="rappel"></p>
+    <button class="bouton bascule" type="button" id="bascule" aria-controls="volet" aria-expanded="true">Carte en grand</button>
+    <div class="jetons" id="jetons" role="group" aria-label="Jetons de couleur" hidden></div>
+    <div class="outils" role="group" aria-label="Outils de la carte">
+      <button class="bouton carre" type="button" id="bjetons" aria-label="Jetons de couleur" title="Jetons de couleur" aria-expanded="false" aria-controls="jetons"><i class="pion"></i></button>
+      <button class="bouton carre" type="button" id="zplus" aria-label="Zoomer">+</button>
+      <button class="bouton carre" type="button" id="zmoins" aria-label="Dézoomer">−</button>
+      <button class="bouton carre" type="button" id="ztout" aria-label="Voir toute la carte">⤢</button>
+    </div>
+  </div>
+  <aside class="volet" id="volet" aria-live="polite">Chargement des enquêtes…</aside>
+</main>
+
+<script type="application/json" id="donnees">{
+  "largeur": 9600,
+  "hauteur": 6000,
+  "enquetes": [
+    {
+      "id": "trophee",
+      "titre": "Le trophée des cavaliers",
+      "niveau": "Facile",
+      "icone": "trophee.svg",
+      "intro": "Panique à deux pas de la place de la Liberté ! C'est l'heure de la remise des prix du concours d'agility réservé aux cavaliers king charles… et la coupe a disparu.",
+      "morale": "Maud voulait seulement que Praline ait sa coupe. Le jury a fini par l'inviter à l'édition suivante, à condition de rendre le trophée. Lavé.",
+      "questions": [
+        {
+          "question": "Où se trouve le socle vide de la coupe ?",
+          "indice": "À côté du podium, au coin du terrain d'agility.",
+          "reponse": "Le socle est vide et le juge lève les bras au ciel. Les trois gagnants n'en reviennent pas.",
+          "x": 8306,
+          "y": 2218,
+          "r": 150
+        },
+        {
+          "question": "Pendant que tout le monde regarde la piste, quelqu'un file avec la coupe. Qui ?",
+          "indice": "Regarde vers le vestiaire du concours, de l'autre côté de la piste.",
+          "reponse": "Une jeune femme à chignons, avec un cœur sur son pull, s'éclipse avec la coupe. Son cavalier la suit, une collerette autour du cou.",
+          "x": 7146,
+          "y": 1752,
+          "r": 125
+        },
+        {
+          "question": "Où est la coupe maintenant ?",
+          "indice": "Cherche un salon rempli de portraits de cavaliers, à l'étage, à l'angle de la rue de Siam.",
+          "reponse": "Praline trône sur son coussin, couronne sur la tête, la coupe à côté d'elle. Maud est aux anges.",
+          "x": 4904,
+          "y": 1338,
+          "r": 135
+        },
+        {
+          "question": "Pourquoi Maud était-elle si triste avant le vol ?",
+          "indice": "Va voir la table des inscriptions.",
+          "reponse": "« FORFAIT ». Avec sa patte bandée, Praline n'a pas le droit de participer. Maud est en larmes.",
+          "x": 7246,
+          "y": 2025,
+          "r": 130
+        },
+        {
+          "question": "Comment Praline s'est-elle blessée ?",
+          "indice": "Rue Jean Jaurès, tout près de l'hôtel de ville. Il y a une planche à roulettes.",
+          "reponse": "Un enfant en skate a percuté Praline en pleine rue, juste avant le concours.",
+          "x": 7417,
+          "y": 1222,
+          "r": 125
+        },
+        {
+          "question": "Qui a soigné Praline ?",
+          "indice": "Une grande vitrine avec une croix au mur, à droite de la rue Jean Jaurès.",
+          "reponse": "La vétérinaire a posé le bandage et la collerette. Verdict : pas de concours. Maud pleure déjà.",
+          "x": 8598,
+          "y": 1292,
+          "r": 125
+        },
+        {
+          "question": "Retrouve Maud avant tout ça, quand elle croyait encore gagner.",
+          "indice": "Même immeuble que la coupe, mais sur l'autre façade.",
+          "reponse": "Dans son appartement, Praline saute par-dessus un balai. Elles s'entraînaient depuis des mois.",
+          "x": 4602,
+          "y": 1283,
+          "r": 135
+        }
+      ],
+      "recit": [
+        6,
+        4,
+        5,
+        3,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "kouign",
+      "titre": "Le kouign-amann géant",
+      "niveau": "Facile",
+      "icone": "kouign.svg",
+      "intro": "Le plus grand kouign-amann du Finistère devait être dévoilé aujourd'hui. Ce matin, à la boulangerie, il ne reste que des miettes.",
+      "morale": "Le coach Gildas a offert une tournée de gâteaux à toute l'équipe. Le panneau « 0 % sucre » sert maintenant de plateau.",
+      "questions": [
+        {
+          "question": "Où est le plat vide ?",
+          "indice": "Une vitrine avec des pains, tout en haut de la carte.",
+          "reponse": "Le boulanger pleure devant son plat. Quelques miettes, et c'est tout.",
+          "x": 4594,
+          "y": 407,
+          "r": 125
+        },
+        {
+          "question": "Comment le gâteau a-t-il quitté les lieux ?",
+          "indice": "Pas loin de la boulangerie, il y a des miettes par terre. Drôle de bébé !",
+          "reponse": "Dans un landau, un bonnet sur la croûte. Celui qui le pousse porte un bandeau et une moustache.",
+          "x": 5055,
+          "y": 857,
+          "r": 130
+        },
+        {
+          "question": "Où l'a-t-il mangé ?",
+          "indice": "À l'étage, dans un immeuble entre la gare et le château. Il y a des haltères par terre.",
+          "reponse": "Chez lui, avec une serviette autour du cou, sous une affiche « 0 % sucre ».",
+          "x": 6043,
+          "y": 3178,
+          "r": 125
+        },
+        {
+          "question": "Qui est vraiment cet homme ?",
+          "indice": "Sous les arbres, devant le château, quelqu'un crie.",
+          "reponse": "C'est Gildas, le coach qui interdit le sucre à toute son équipe !",
+          "x": 5095,
+          "y": 3562,
+          "r": 150
+        },
+        {
+          "question": "Avait-il préparé son coup ?",
+          "indice": "De l'autre côté de la rue, en face de la boulangerie.",
+          "reponse": "Oui. Jumelles aux yeux, il rêvait déjà du kouign-amann.",
+          "x": 4426,
+          "y": 526,
+          "r": 120
+        },
+        {
+          "question": "Comment s'est-il fait démasquer ?",
+          "indice": "Sur un banc, au bord de la Penfeld. Quelqu'un ronfle.",
+          "reponse": "Il s'est endormi le ventre plein, couvert de miettes. Son équipe l'a retrouvé.",
+          "x": 4509,
+          "y": 2584,
+          "r": 130
+        }
+      ],
+      "recit": [
+        3,
+        4,
+        1,
+        0,
+        2,
+        5
+      ]
+    },
+    {
+      "id": "moutons",
+      "titre": "Trop de moutons aux Capucins",
+      "niveau": "Moyen",
+      "icone": "mouton.svg",
+      "intro": "Finale du tournoi de Catan aux Ateliers des Capucins. Un joueur gagne toutes ses parties grâce à ses moutons. Beaucoup, beaucoup de moutons.",
+      "morale": "Ronan est disqualifié. Les moutons, eux, ont été très applaudis. Il paraît que l'un d'eux s'est inscrit pour l'an prochain.",
+      "questions": [
+        {
+          "question": "Où le tricheur vient-il de se faire prendre ?",
+          "indice": "Aux Ateliers des Capucins, derrière les grandes vitres : une table où des cartes volent partout.",
+          "reponse": "Ronan, casquette de capitaine et barbe, a des cartes mouton plein les manches. L'arbitre sort un carton.",
+          "x": 2382,
+          "y": 1236,
+          "r": 145
+        },
+        {
+          "question": "Quelqu'un lui apportait des cartes en cachette. Qui est son complice ?",
+          "indice": "Dans le même bâtiment, près d'une plante verte. Regarde bien ses oreilles.",
+          "reponse": "Un mouton en imperméable, chapeau et lunettes noires, avec une carte à la main. Très discret.",
+          "x": 2175,
+          "y": 1062,
+          "r": 115
+        },
+        {
+          "question": "Comment les moutons sont-ils montés jusqu'aux Capucins ?",
+          "indice": "Lève les yeux au-dessus de la Penfeld : c'est suspendu à un câble.",
+          "reponse": "En téléphérique ! Ronan salue, le mouton en imperméable regarde ailleurs, un autre se fait passer pour un marin.",
+          "x": 3720,
+          "y": 1365,
+          "r": 145
+        },
+        {
+          "question": "Où Ronan a-t-il préparé son coup ?",
+          "indice": "Un étage avec une grande baie vitrée, dans un immeuble entre les Capucins et la tour Tanguy.",
+          "reponse": "Chez lui, il teste ses cartes avec un mouton. Au mur, son mobile : « Tournoi 2025 : dernier ».",
+          "x": 1961,
+          "y": 1971,
+          "r": 125
+        },
+        {
+          "question": "Comment les moutons ont-ils passé la douane ?",
+          "indice": "Au port de commerce, près de la guérite.",
+          "reponse": "Déguisés en marins, en marinière et bonnet. Le douanier, au téléphone, n'a rien remarqué.",
+          "x": 8465,
+          "y": 3750,
+          "r": 165
+        },
+        {
+          "question": "Par où sont-ils arrivés ?",
+          "indice": "Cherche un bateau très laineux dans la rade.",
+          "reponse": "Par la mer, sur « La Toison d'Or », avec Ronan à la barre.",
+          "x": 7867,
+          "y": 5084,
+          "r": 165
+        },
+        {
+          "question": "D'où viennent tous ces moutons ?",
+          "indice": "Tout à gauche de la carte, sous les Capucins, là où la clôture est ouverte.",
+          "reponse": "Ronan les a volés dans le pré. Le berger a beau recompter, il en manque.",
+          "x": 314,
+          "y": 1367,
+          "r": 135
+        }
+      ],
+      "recit": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "train",
+      "titre": "Sans billet",
+      "niveau": "Moyen",
+      "icone": "billet.svg",
+      "intro": "Dans le TER, un voyageur au grand sac à dos jure au contrôleur qu'il a bien acheté son billet. Dit-il la vérité ?",
+      "morale": "Basile disait vrai : le voleur a des plumes. L'amende a été annulée, et le goéland a reçu une carte Avantage.",
+      "questions": [
+        {
+          "question": "Où Basile est-il en train de prendre son amende ?",
+          "indice": "Le train est à quai devant la gare. Regarde par ses fenêtres.",
+          "reponse": "Le contrôleur remplit son carnet. Basile, cheveux bouclés et énorme sac à dos, est désespéré.",
+          "x": 8640,
+          "y": 3171,
+          "r": 150
+        },
+        {
+          "question": "Avait-il vraiment acheté un billet ?",
+          "indice": "Une machine, sur le quai de la gare.",
+          "reponse": "Oui ! Le voilà devant l'automate, tout content, son billet à la main.",
+          "x": 7883,
+          "y": 3171,
+          "r": 120
+        },
+        {
+          "question": "Où a-t-il perdu son billet ?",
+          "indice": "Il avait un petit creux. Cherche une crêpe, au port de commerce.",
+          "reponse": "Pendant qu'il achetait une crêpe, un goéland lui a arraché le billet.",
+          "x": 8106,
+          "y": 3939,
+          "r": 140
+        },
+        {
+          "question": "A-t-il essayé de le récupérer ?",
+          "indice": "Au marché, au bord de la Penfeld. Il a renversé un cageot au passage.",
+          "reponse": "Il a poursuivi le goéland à travers tout le marché, en vain.",
+          "x": 5003,
+          "y": 2497,
+          "r": 145
+        },
+        {
+          "question": "Pourquoi n'a-t-il pas racheté un billet ?",
+          "indice": "Dans la rue, juste avant la gare.",
+          "reponse": "Plus le temps : le train partait. Il a couru et sauté dedans sans billet.",
+          "x": 7413,
+          "y": 3019,
+          "r": 115
+        },
+        {
+          "question": "Où est le billet maintenant ?",
+          "indice": "Prends de la hauteur, au-dessus de la gare.",
+          "reponse": "Dans le nid du goéland, sur le toit de la gare. Et ce n'est pas son premier : il en fait collection.",
+          "x": 8110,
+          "y": 2706,
+          "r": 115
+        }
+      ],
+      "recit": [
+        1,
+        2,
+        3,
+        4,
+        0,
+        5
+      ]
+    },
+    {
+      "id": "fantome",
+      "titre": "Le fantôme du château",
+      "niveau": "Moyen",
+      "icone": "fantome.svg",
+      "intro": "Panique dans la cour du château de Brest : un fantôme traverse la visite guidée en faisant « ouh ». Les touristes courent dans tous les sens.",
+      "morale": "Le fantôme a été embauché en CDI. Il a le mercredi après-midi, et un drap neuf.",
+      "questions": [
+        {
+          "question": "Où le fantôme vient-il d'apparaître ?",
+          "indice": "Derrière les remparts, entre les arbres de la cour.",
+          "reponse": "Il fait « ouh », il traîne une chaîne… et il porte des chaussures. Bizarre, pour un fantôme.",
+          "x": 3724,
+          "y": 4661,
+          "r": 130
+        },
+        {
+          "question": "Un fantôme, c'est surtout un drap. À qui l'a-t-on pris ?",
+          "indice": "À Recouvrance, quelqu'un fait sécher son linge en pleine rue.",
+          "reponse": "Entre deux draps, il reste deux pinces à linge et un grand vide. La blanchisseuse est furieuse.",
+          "x": 555,
+          "y": 2537,
+          "r": 130
+        },
+        {
+          "question": "Et la chaîne, d'où vient-elle ?",
+          "indice": "On en vend au port de commerce, à côté des ancres.",
+          "reponse": "Un homme en chapeau haut de forme repart du stand avec une belle longueur de chaîne.",
+          "x": 8802,
+          "y": 3707,
+          "r": 130
+        },
+        {
+          "question": "Où le fantôme range-t-il son costume ?",
+          "indice": "Un premier étage, dans l'immeuble entre le port de commerce et le château. On y voit deux trous pour les yeux.",
+          "reponse": "Chez lui, le drap troué sèche sur un fil. La chaîne traîne par terre.",
+          "x": 6369,
+          "y": 4099,
+          "r": 145
+        },
+        {
+          "question": "Pourquoi cet homme avait-il besoin d'un fantôme ?",
+          "indice": "Devant le château, près d'une petite cabane. Il pleure, et une araignée lui tient compagnie.",
+          "reponse": "C'est Loïc, le guide. « Aujourd'hui : 0 visiteur ». Plus personne ne venait.",
+          "x": 4833,
+          "y": 3697,
+          "r": 130
+        },
+        {
+          "question": "Son idée a-t-elle marché ?",
+          "indice": "Toujours devant le château : il y a beaucoup plus de monde.",
+          "reponse": "« COMPLET » ! Tout Brest veut voir le fantôme. Loïc ne sait plus où ranger ses billets.",
+          "x": 5192,
+          "y": 3883,
+          "r": 160
+        }
+      ],
+      "recit": [
+        4,
+        1,
+        2,
+        3,
+        0,
+        5
+      ]
+    },
+    {
+      "id": "parapluies",
+      "titre": "Les parapluies disparus",
+      "niveau": "Moyen",
+      "icone": "parapluie.svg",
+      "intro": "Il pleut sur Brest, ce qui n'étonne personne. Ce qui étonne, c'est qu'il n'y a plus un seul parapluie dans toute la ville.",
+      "morale": "Zoé a atterri à Ouessant à l'heure du goûter. Elle a rendu les parapluies un par un, par la poste. Il en manque encore onze.",
+      "questions": [
+        {
+          "question": "Où les Brestois se font-ils tremper ?",
+          "indice": "Cherche un gros nuage, au bord de la Penfeld, près de la rue de Siam.",
+          "reponse": "Six passants trempés autour d'un porte-parapluies vide. Quelqu'un est passé avant eux.",
+          "x": 4402,
+          "y": 1694,
+          "r": 160
+        },
+        {
+          "question": "Qui a pris tous les parapluies ?",
+          "indice": "Près de la place de l'amiral, quelqu'un file les bras très chargés.",
+          "reponse": "Une jeune femme à tresses, avec un casque d'aviateur. Elle en a même laissé tomber un.",
+          "x": 7331,
+          "y": 2833,
+          "r": 130
+        },
+        {
+          "question": "Que veut-elle en faire ?",
+          "indice": "Dans la rangée du vétérinaire, un étage avec un grand dessin au mur.",
+          "reponse": "Une machine volante ! Et c'est écrit dessus : « Pour Ouessant ».",
+          "x": 8882,
+          "y": 1318,
+          "r": 145
+        },
+        {
+          "question": "Pourquoi ne prend-elle pas le bateau, comme tout le monde ?",
+          "indice": "Au port de commerce, tout près du bord, devant un guichet fermé.",
+          "reponse": "« Ouessant : annulé ». Zoé devait aller voir sa grand-mère. Elle pleure à côté de sa valise.",
+          "x": 7270,
+          "y": 4546,
+          "r": 130
+        },
+        {
+          "question": "La machine a-t-elle marché du premier coup ?",
+          "indice": "Entre la gare et l'immeuble du coach. Heureusement, il y avait de la laine pour amortir.",
+          "reponse": "« Essai n° 1 : raté ». Un seul parapluie, ça ne suffit pas.",
+          "x": 6754,
+          "y": 3212,
+          "r": 130
+        },
+        {
+          "question": "Où est Zoé maintenant ?",
+          "indice": "Lève les yeux au large, sous le château.",
+          "reponse": "Elle vole au-dessus de la rade, accrochée à cinq parapluies !",
+          "x": 3000,
+          "y": 5410,
+          "r": 190
+        }
+      ],
+      "recit": [
+        3,
+        2,
+        1,
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "homard",
+      "titre": "L'évasion du homard",
+      "niveau": "Moyen",
+      "icone": "homard.svg",
+      "intro": "Le plat vedette du restaurant « Chez l'Amirale » vient de disparaître. Dans l'assiette, il ne reste qu'une feuille de salade.",
+      "morale": "Marcel envoie une carte postale au chef chaque année. Le restaurant est devenu végétarien.",
+      "questions": [
+        {
+          "question": "Où les clients attendent-ils leur plat ?",
+          "indice": "Au port de commerce, une table avec une nappe et un chef très en colère.",
+          "reponse": "Le plat est vide ! Le chef brandit son couteau, les clients crient.",
+          "x": 8585,
+          "y": 4017,
+          "r": 130
+        },
+        {
+          "question": "D'où le homard s'est-il échappé ?",
+          "indice": "Plus près de l'eau, un grand aquarium. Le menu est affiché juste à côté.",
+          "reponse": "Du vivier. Marcel, un homard à moustache, a lu le menu : « 39 € ?! ». Il a tout compris.",
+          "x": 7867,
+          "y": 4477,
+          "r": 130
+        },
+        {
+          "question": "Comment s'est-il débarrassé des élastiques de ses pinces ?",
+          "indice": "À droite de la rue Jean Jaurès, un salon de coiffure en plein air.",
+          "reponse": "« Coupe, couleur, élastiques ». La coiffeuse n'a posé aucune question.",
+          "x": 8106,
+          "y": 1211,
+          "r": 130
+        },
+        {
+          "question": "Où s'est-il caché au milieu de la foule ?",
+          "indice": "Tout en haut de la carte, au-dessus des Capucins, on danse en se tenant par la main.",
+          "reponse": "Dans une ronde bretonne ! Il danse très bien. Personne n'a remarqué les huit pattes.",
+          "x": 2848,
+          "y": 383,
+          "r": 185
+        },
+        {
+          "question": "Le chef l'a retrouvé. Comment Marcel lui a-t-il échappé ?",
+          "indice": "Dans la rue qui longe la gare, quelqu'un pédale à toute vitesse.",
+          "reponse": "À vélo. Le chef court derrière avec son épuisette.",
+          "x": 8724,
+          "y": 2258,
+          "r": 130
+        },
+        {
+          "question": "Où Marcel a-t-il fait une pause ?",
+          "indice": "Une salle de bains à l'étage, à Recouvrance. Le propriétaire est très surpris.",
+          "reponse": "Dans la baignoire d'un monsieur en serviette. Il y avait même de la mousse.",
+          "x": 748,
+          "y": 3292,
+          "r": 145
+        },
+        {
+          "question": "Et la liberté, enfin ?",
+          "indice": "Au bord du quai, au port de commerce. Il a laissé sa valise derrière lui.",
+          "reponse": "Grand plongeon dans la rade ! Le chef pleure, une passante fait au revoir.",
+          "x": 6951,
+          "y": 4822,
+          "r": 130
+        }
+      ],
+      "recit": [
+        1,
+        0,
+        2,
+        4,
+        3,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "crepe",
+      "titre": "La dernière crêpe",
+      "niveau": "Moyen",
+      "icone": "crepe.svg",
+      "intro": "Gaspard, le critique gastronomique le plus redouté du Finistère, est tombé raide dans son assiette. Il n'avait mangé qu'une bouchée.",
+      "morale": "Soizic fait maintenant les crêpes de la prison. Les détenus leur donnent quatre étoiles sur cinq. Ils n'osent pas mettre moins.",
+      "questions": [
+        {
+          "question": "Où est mort le critique ?",
+          "indice": "Au pied du grand pont de Recouvrance, derrière un ruban de police.",
+          "reponse": "Il est étalé à côté de sa crêpe. Sur son carnet, un dernier mot : « Note : 0 ».",
+          "x": 3990,
+          "y": 2300,
+          "r": 150
+        },
+        {
+          "question": "D'où venait cette crêpe ?",
+          "indice": "Un stand rayé, juste sous les fontaines de l'hôtel de ville. Regarde bien ce que la crêpière verse.",
+          "reponse": "Du stand de Soizic. Et ce qui tombe goutte à goutte sur le plat du jour, ce n'est pas du caramel.",
+          "x": 6032,
+          "y": 1454,
+          "r": 130
+        },
+        {
+          "question": "Pourquoi lui en voulait-elle autant ?",
+          "indice": "À droite du concours d'agility, un petit restaurant a baissé le rideau.",
+          "reponse": "« Fermé ». Dans le journal, le critique lui avait mis 0 étoile. Soizic a tout perdu.",
+          "x": 8709,
+          "y": 1960,
+          "r": 130
+        },
+        {
+          "question": "Où a-t-elle acheté le poison ?",
+          "indice": "Rue de la Porte, à Recouvrance, un stand vend des flacons.",
+          "reponse": "À la droguerie, rayon mort aux rats. Avec des lunettes de soleil, elle croyait passer inaperçue.",
+          "x": 1820,
+          "y": 3804,
+          "r": 130
+        },
+        {
+          "question": "Quelqu'un d'autre a goûté la crêpe. Qui ?",
+          "indice": "Rue de Siam, pas loin du gros nuage, quelqu'un a les pattes en l'air.",
+          "reponse": "Un goéland. Il a volé un morceau, comme d'habitude. C'était la bouchée de trop. La police a sa preuve.",
+          "x": 4985,
+          "y": 1552,
+          "r": 130
+        },
+        {
+          "question": "Où se cache la crêpière ?",
+          "indice": "Entre le rond-point et le concours d'agility, quelque chose fait éternuer une policière.",
+          "reponse": "Dans un tonneau de farine, blanche de la tête aux pieds. « Atchoum ? » L'affaire est dans le sac.",
+          "x": 7302,
+          "y": 2485,
+          "r": 130
+        }
+      ],
+      "recit": [
+        2,
+        3,
+        1,
+        0,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "chute",
+      "titre": "Chute libre",
+      "niveau": "Moyen",
+      "icone": "chute.svg",
+      "intro": "L'oncle Armand, l'homme le plus riche de Brest, s'est écrasé sur le trottoir. Le trottoir ne s'en est pas remis non plus.",
+      "morale": "L'argent est allé à la perruche de l'oncle Armand. Elle a acheté l'immeuble et fait poser une barrière sur le toit.",
+      "questions": [
+        {
+          "question": "Où l'oncle Armand est-il tombé ?",
+          "indice": "Au-dessus du château, près du carrefour. Le sol est fissuré tout autour.",
+          "reponse": "Son haut-de-forme a mieux résisté que lui. Tout le monde parle d'un accident.",
+          "x": 5488,
+          "y": 3394,
+          "r": 145
+        },
+        {
+          "question": "D'où est-il tombé ? Est-ce vraiment un accident ?",
+          "indice": "Lève les yeux : un toit plat, juste à côté du corps.",
+          "reponse": "Une longue-vue, un panneau « Belle vue »… et un fil tendu à hauteur de cheville. Son neveu Tristan guette derrière.",
+          "x": 5888,
+          "y": 2835,
+          "r": 140
+        },
+        {
+          "question": "Qu'est-ce que Tristan avait à y gagner ?",
+          "indice": "Au rez-de-chaussée du même immeuble, on signe des papiers importants.",
+          "reponse": "Chez le notaire : « Tout à mon neveu ». L'oncle a signé avec le sourire. Tristan aussi souriait, mais autrement.",
+          "x": 5750,
+          "y": 3143,
+          "r": 135
+        },
+        {
+          "question": "Pourquoi était-il si pressé d'hériter ?",
+          "indice": "Entre le pré aux moutons et l'incendie, une partie de cartes tourne mal.",
+          "reponse": "Il a tout perdu au jeu. Deux messieurs très larges lui réclament 10 000 €.",
+          "x": 1596,
+          "y": 2150,
+          "r": 130
+        },
+        {
+          "question": "Comment pouvait-il être sûr que le piège marcherait ?",
+          "indice": "Près de la tour Tanguy, quelqu'un d'autre est tombé avant l'oncle.",
+          "reponse": "Il l'avait testé sur un mannequin coiffé d'un haut-de-forme. « Essai réussi ». Quelle conscience professionnelle.",
+          "x": 3031,
+          "y": 2686,
+          "r": 130
+        },
+        {
+          "question": "Tristan jure qu'il se promenait devant l'hôtel de ville. Est-ce vrai ?",
+          "indice": "Rue Jean Jaurès, une mamie regarde un passant de très près.",
+          "reponse": "Le Tristan que tout le monde a salué était en carton. L'alibi tenait debout grâce à une béquille.",
+          "x": 7150,
+          "y": 1284,
+          "r": 130
+        },
+        {
+          "question": "Comment a-t-il été arrêté ?",
+          "indice": "Tout en bas à droite du port de commerce. Cherche des billets par terre.",
+          "reponse": "Il fuyait avec la valise d'argent. Il s'est pris les pieds dans son propre fil.",
+          "x": 8920,
+          "y": 4728,
+          "r": 130
+        }
+      ],
+      "recit": [
+        3,
+        2,
+        4,
+        1,
+        0,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "amiral",
+      "titre": "La marinière de l'amiral",
+      "niveau": "Difficile",
+      "icone": "mariniere.svg",
+      "intro": "Cette nuit, quelqu'un a habillé la statue de l'amiral d'une marinière en laine. La police n'a qu'une piste : le tricot est très bien fait.",
+      "morale": "La police a classé l'affaire : l'amiral n'a plus froid. Odette a déjà prévu un bonnet pour le phare.",
+      "questions": [
+        {
+          "question": "Où est la statue habillée ?",
+          "indice": "Sur une petite place, entre le concours canin et la gare.",
+          "reponse": "L'amiral porte une marinière toute neuve. Le policier n'en croit pas ses yeux.",
+          "x": 7055,
+          "y": 2517,
+          "r": 155
+        },
+        {
+          "question": "Qui trouvait que l'amiral avait froid ?",
+          "indice": "Tout près de la statue, sur un banc.",
+          "reponse": "Odette, chignon blanc et lunettes rondes. Elle dessine déjà le modèle.",
+          "x": 6656,
+          "y": 2651,
+          "r": 125
+        },
+        {
+          "question": "La statue est haute. Avec quoi Odette est-elle montée ?",
+          "indice": "Dans la rue juste au-dessus du marché, elle porte quelque chose de très long.",
+          "reponse": "Avec une échelle, qu'elle transporte toute seule, l'air de rien.",
+          "x": 5517,
+          "y": 2172,
+          "r": 130
+        },
+        {
+          "question": "À qui appartient cette échelle ?",
+          "indice": "Au bord de la Penfeld, en face des Capucins, quelqu'un est bien embêté.",
+          "reponse": "Au peintre en bâtiment, resté coincé au-dessus d'une porte !",
+          "x": 3963,
+          "y": 930,
+          "r": 125
+        },
+        {
+          "question": "Où la marinière a-t-elle été tricotée ?",
+          "indice": "À Recouvrance, une fenêtre d'où dépasse quelque chose de rayé.",
+          "reponse": "Chez Odette. Le tricot est si grand qu'il pend jusque dans la rue.",
+          "x": 1088,
+          "y": 2483,
+          "r": 110
+        },
+        {
+          "question": "D'où vient toute cette laine ?",
+          "indice": "Au port de commerce, près d'une pile de caisses. Certains ont l'air d'avoir froid.",
+          "reponse": "Odette a tondu deux moutons perdus sur le quai. Tiens, ceux de l'affaire des Capucins ?",
+          "x": 9298,
+          "y": 3297,
+          "r": 145
+        }
+      ],
+      "recit": [
+        1,
+        5,
+        4,
+        2,
+        3,
+        0
+      ]
+    },
+    {
+      "id": "baleine",
+      "titre": "La baleine de la Penfeld",
+      "niveau": "Difficile",
+      "icone": "baleine.svg",
+      "intro": "Une baleine remonte la Penfeld en plein centre-ville. Les scientifiques sont formels : ce n'est pas possible.",
+      "morale": "Henri et Lucette ont dîné au phare. La baleine sert maintenant de navette, trois euros l'aller-retour.",
+      "questions": [
+        {
+          "question": "Où est la baleine ?",
+          "indice": "Dans la Penfeld, après le pont de Recouvrance.",
+          "reponse": "La voilà. Elle sourit, elle souffle… et elle a des hublots.",
+          "x": 4800,
+          "y": 3106,
+          "r": 190
+        },
+        {
+          "question": "Un enfant a trouvé une preuve que quelque chose cloche. Où est-il ?",
+          "indice": "Au bas du marché, avec une scientifique en blouse blanche.",
+          "reponse": "Un énorme boulon ! Les vraies baleines en perdent rarement.",
+          "x": 5459,
+          "y": 3166,
+          "r": 130
+        },
+        {
+          "question": "Quelqu'un a acheté de quoi peindre une baleine. Qui ?",
+          "indice": "À Recouvrance, non loin de la tour Tanguy. Il aime beaucoup le gris.",
+          "reponse": "Un vieux monsieur chauve à barbe blanche, tatouage de carte au trésor sur le maillot. Quarante pots de gris !",
+          "x": 2091,
+          "y": 2384,
+          "r": 130
+        },
+        {
+          "question": "Où la baleine a-t-elle été fabriquée ?",
+          "indice": "À l'arsenal, derrière le dernier hangar, au bord de l'eau.",
+          "reponse": "Henri soude la queue de sa baleine. Le plan est posé juste à côté.",
+          "x": 1398,
+          "y": 4486,
+          "r": 130
+        },
+        {
+          "question": "Pourquoi se donner tant de mal ?",
+          "indice": "Un appartement en haut à gauche de la carte, tout près des Capucins. Il y a un portrait au mur.",
+          "reponse": "Henri est amoureux ! Sur le portrait, une dame en coiffe bretonne, à côté d'un phare.",
+          "x": 885,
+          "y": 473,
+          "r": 145
+        },
+        {
+          "question": "Pourquoi n'a-t-il pas pris un simple bateau ?",
+          "indice": "Au port de commerce, un guichet, un tampon et un monsieur vexé.",
+          "reponse": "« Permis bateau : REFUSÉ ». Mais aucune loi n'interdit de conduire une baleine.",
+          "x": 7788,
+          "y": 3980,
+          "r": 130
+        },
+        {
+          "question": "Qui l'attend au bout du voyage ?",
+          "indice": "Une table pour deux, une bougie, et la mer tout autour.",
+          "reponse": "Lucette, au pied du phare. Le dîner est prêt.",
+          "x": 8792,
+          "y": 5195,
+          "r": 120
+        }
+      ],
+      "recit": [
+        4,
+        5,
+        3,
+        2,
+        1,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "tableau",
+      "titre": "Le tableau qui louche",
+      "niveau": "Difficile",
+      "icone": "tableau.svg",
+      "intro": "Le musée de Brest dévoile son chef-d'œuvre, « La Dame au bigorneau ». Un cri dans la foule : la Dame louche ! Hier encore, elle ne louchait pas.",
+      "morale": "Le musée a gardé la copie : elle fait beaucoup plus rire. Anselme n'a plus le droit de tenir un plumeau.",
+      "questions": [
+        {
+          "question": "Où est exposé le tableau qui louche ?",
+          "indice": "Entre la place de l'amiral et l'immeuble du coach.",
+          "reponse": "La Dame louche, la foule rit ou crie. Un gardien à barbe blanche transpire beaucoup.",
+          "x": 6772,
+          "y": 2902,
+          "r": 150
+        },
+        {
+          "question": "Alors, où est passé le vrai tableau ?",
+          "indice": "Au coin du grand bâtiment des Capucins, côté pré. On y met la tête pour un euro.",
+          "reponse": "Il sert de décor pour touristes ! Il faut dire qu'il a un trou à la place du visage.",
+          "x": 1055,
+          "y": 820,
+          "r": 130
+        },
+        {
+          "question": "Qui a fait ce trou ?",
+          "indice": "Près d'une échelle, entre le musée et la gare. Il y a un plumeau par terre.",
+          "reponse": "Anselme, le gardien. Il époussetait le tableau, il a glissé, et il est passé au travers.",
+          "x": 7109,
+          "y": 3071,
+          "r": 130
+        },
+        {
+          "question": "Que fait-il pour cacher sa bêtise ?",
+          "indice": "Contre la clôture du pré aux moutons, une affaire se négocie.",
+          "reponse": "Il paie Colette, spécialiste des « copies en tout genre », pour refaire le tableau.",
+          "x": 1343,
+          "y": 1930,
+          "r": 130
+        },
+        {
+          "question": "Colette est très douée. Pourquoi a-t-elle raté les yeux ?",
+          "indice": "Au coin du concours canin, on a entendu un « crac ».",
+          "reponse": "Un coureur a marché sur ses lunettes ! Depuis, Colette voit tout de travers.",
+          "x": 6882,
+          "y": 1860,
+          "r": 130
+        },
+        {
+          "question": "Où a-t-elle peint sa copie ?",
+          "indice": "Même rangée que l'appartement de Maud, la dame aux cavaliers.",
+          "reponse": "À l'étage, sans lunettes, avec beaucoup d'assurance. Et les yeux qui se croisent.",
+          "x": 4358,
+          "y": 1145,
+          "r": 145
+        },
+        {
+          "question": "Comment la copie est-elle arrivée au musée ?",
+          "indice": "Au bout de la rangée du bord de Penfeld, sur la pointe des pieds. Seul un chat a tout vu.",
+          "reponse": "Anselme l'a portée en douce, emballée comme un cadeau. « Chut… »",
+          "x": 4766,
+          "y": 1611,
+          "r": 130
+        }
+      ],
+      "recit": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "mariage",
+      "titre": "Les alliances baladeuses",
+      "niveau": "Difficile",
+      "icone": "bague.svg",
+      "intro": "Devant le maître de cérémonie, tout est prêt : la mariée, le marié, les invités. Il ne manque que les alliances.",
+      "morale": "L'oncle a une dent en moins, les mariés une alliance chacun. Le lapin a eu droit à la pièce montée.",
+      "questions": [
+        {
+          "question": "Où le mariage est-il bloqué ?",
+          "indice": "Dans la rue entre l'église et le marché.",
+          "reponse": "Le coussin est vide. La mariée pleure, le marié lève les bras.",
+          "x": 5875,
+          "y": 2312,
+          "r": 150
+        },
+        {
+          "question": "À qui avait-on confié les alliances ?",
+          "indice": "Tout en haut de la rue de Siam, pendant la répétition.",
+          "reponse": "À un lapin ! Une alliance sur chaque oreille. Tout le monde trouvait ça très mignon.",
+          "x": 5238,
+          "y": 1119,
+          "r": 130
+        },
+        {
+          "question": "Pourquoi le lapin s'est-il enfui ?",
+          "indice": "Au pied du clocher, il a lu une enseigne qu'il n'aurait pas dû lire.",
+          "reponse": "« CIVET ». Il est parti ventre à terre, et le marié a couru après.",
+          "x": 6553,
+          "y": 2338,
+          "r": 130
+        },
+        {
+          "question": "Où les alliances sont-elles tombées ?",
+          "indice": "Au bord de la Penfeld, sous le marché. Le lapin a l'air désolé.",
+          "reponse": "Dans l'eau. Plouf, et plouf.",
+          "x": 4752,
+          "y": 2734,
+          "r": 130
+        },
+        {
+          "question": "Qui les a repêchées sans le savoir ?",
+          "indice": "De l'autre côté de l'eau, devant les Capucins. Un chat attend sa part.",
+          "reponse": "Un pêcheur ! Son poisson porte une alliance comme un collier.",
+          "x": 2569,
+          "y": 1740,
+          "r": 130
+        },
+        {
+          "question": "Où le poisson a-t-il été vendu ?",
+          "indice": "Au port de commerce, tout à droite.",
+          "reponse": "Une cuisinière l'achète, « pour la noce ». Quelle noce, à ton avis ?",
+          "x": 8983,
+          "y": 4569,
+          "r": 130
+        },
+        {
+          "question": "Où l'alliance est-elle réapparue ?",
+          "indice": "Une très longue table, tout en haut à gauche. Quelqu'un a mal aux dents.",
+          "reponse": "Dans l'assiette de l'oncle ! « Aïe ! » Le marié, lui, est fou de joie.",
+          "x": 2237,
+          "y": 293,
+          "r": 175
+        }
+      ],
+      "recit": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "maire",
+      "titre": "Le maire en double",
+      "niveau": "Difficile",
+      "icone": "maire.svg",
+      "intro": "Deux maires se disputent devant l'hôtel de ville. Même moustache, même écharpe, même mauvaise humeur. L'un des deux est un faux.",
+      "morale": "Les Brestois ont voté : le vrai garde la mairie le matin, le faux l'après-midi. Et les crêpes restent gratuites le jeudi.",
+      "questions": [
+        {
+          "question": "Où les deux maires se traitent-ils d'imposteurs ?",
+          "indice": "Sur l'esplanade de la Liberté, à gauche des fontaines.",
+          "reponse": "Nez à nez ! Regarde bien leurs pantalons : l'un est noir, l'autre est blanc.",
+          "x": 5776,
+          "y": 715,
+          "r": 150
+        },
+        {
+          "question": "L'un des deux a coupé autre chose que le ruban. Où ?",
+          "indice": "Même esplanade, de l'autre côté des fontaines.",
+          "reponse": "Le maire au pantalon blanc a coupé la cravate d'un invité. Un vrai maire a plus d'entraînement.",
+          "x": 6685,
+          "y": 1192,
+          "r": 130
+        },
+        {
+          "question": "D'où sort le maire au pantalon blanc ?",
+          "indice": "Devant le buffet de la gare, on fait la queue avec une moustache.",
+          "reponse": "D'un casting de sosies ! Même un chien a tenté sa chance.",
+          "x": 7010,
+          "y": 3716,
+          "r": 160
+        },
+        {
+          "question": "Où a-t-il trouvé sa moustache ?",
+          "indice": "Dans la rue de la boulangerie, on en vend au mètre.",
+          "reponse": "Chez « Farces & Attrapes ». On la lui colle sous le nez.",
+          "x": 4683,
+          "y": 683,
+          "r": 130
+        },
+        {
+          "question": "Pourquoi le vrai maire voulait-il un sosie ?",
+          "indice": "Regarde par les fenêtres de l'hôtel de ville, à l'étage.",
+          "reponse": "Des montagnes de dossiers ! Il n'en pouvait plus.",
+          "x": 6135,
+          "y": 445,
+          "r": 145
+        },
+        {
+          "question": "Le faux maire a pris le métier très à cœur. Qu'a-t-il annoncé ?",
+          "indice": "Entre la place de l'amiral et le concours canin, la foule applaudit.",
+          "reponse": "« CRÊPES GRATUITES ! » Il est déjà plus populaire que le vrai.",
+          "x": 7628,
+          "y": 2499,
+          "r": 150
+        },
+        {
+          "question": "Et le vrai maire, pendant ce temps ?",
+          "indice": "Au bord d'un bassin, au pied de la tour Tanguy. Il ne faut surtout pas le déranger.",
+          "reponse": "Il pêche, en short et chapeau de paille, son écharpe toujours sur le ventre.",
+          "x": 2462,
+          "y": 2526,
+          "r": 130
+        }
+      ],
+      "recit": [
+        4,
+        2,
+        3,
+        6,
+        5,
+        1,
+        0
+      ]
+    },
+    {
+      "id": "egouts",
+      "titre": "Le casse des égouts",
+      "niveau": "Difficile",
+      "icone": "egout.svg",
+      "intro": "Ce matin, la bijouterie n'avait plus un bijou. La porte est fermée à clé, l'alarme n'a pas sonné, et ça sent très mauvais.",
+      "morale": "Les bijoux ont été rincés, puis rendus. La bijouterie les vend maintenant au rayon « vécu », dix pour cent plus cher.",
+      "questions": [
+        {
+          "question": "Par où les voleurs sont-ils entrés ?",
+          "indice": "Au rez-de-chaussée d'un immeuble du centre, juste à droite du notaire. Regarde le plancher.",
+          "reponse": "Par le sol ! Il y a un trou derrière le comptoir, et la vitrine est vide.",
+          "x": 6061,
+          "y": 3322,
+          "r": 135
+        },
+        {
+          "question": "Où sont-ils passés ensuite ?",
+          "indice": "Sous la rue. Entre le marché et le rond-point, une tranchée est ouverte.",
+          "reponse": "Dans la canalisation, à plat ventre, l'un derrière l'autre. Le premier pousse le sac.",
+          "x": 6030,
+          "y": 2535,
+          "r": 170
+        },
+        {
+          "question": "Comment sont-ils descendus sans se faire remarquer ?",
+          "indice": "Entre la gare et l'avant du train, il y a des travaux. Enfin, en apparence.",
+          "reponse": "Sous une fausse tente de chantier. Un casque, un cône, et personne ne pose de questions. Mais ils ont gardé leurs loups.",
+          "x": 7577,
+          "y": 3430,
+          "r": 130
+        },
+        {
+          "question": "À qui ont-ils pris le matériel ?",
+          "indice": "Au pied de l'immeuble du port, quelqu'un aimerait parler mais ne peut pas.",
+          "reponse": "À un vrai égoutier du service des eaux. Ils l'ont laissé ligoté, en caleçon, à côté de ses bottes.",
+          "x": 6650,
+          "y": 4514,
+          "r": 130
+        },
+        {
+          "question": "Où ont-ils tout préparé ?",
+          "indice": "À Recouvrance, un premier étage dans la même rangée que l'incendie.",
+          "reponse": "Le plan des égouts est au mur, avec une croix au bon endroit. Trois voleurs : un gros, une à tresses, un à chapeau.",
+          "x": 1396,
+          "y": 2646,
+          "r": 135
+        },
+        {
+          "question": "Pourquoi la fuite a-t-elle mal tourné ?",
+          "indice": "À droite du clocher, en allant vers l'agility, une plaque d'égout pose un problème de taille.",
+          "reponse": "Le plus gros est resté coincé dans la bouche. Ses amis ont tiré, puis ils ont couru.",
+          "x": 6888,
+          "y": 1637,
+          "r": 130
+        },
+        {
+          "question": "Où le chef a-t-il refait surface ?",
+          "indice": "Les égouts finissent dans la mer. Longe le quai du port de commerce, près du phare.",
+          "reponse": "Au bout du tuyau, face au bateau de la police. Une épuisette l'attendait.",
+          "x": 8330,
+          "y": 4900,
+          "r": 130
+        }
+      ],
+      "recit": [
+        4,
+        3,
+        2,
+        0,
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "pompier",
+      "titre": "Le pompier zélé",
+      "niveau": "Difficile",
+      "icone": "feu.svg",
+      "intro": "Troisième incendie de la semaine à Brest ! Par chance, le pompier Kévin est toujours là en premier. Vraiment toujours.",
+      "morale": "Kévin travaille maintenant dans une fabrique de glaçons. Il s'y ennuie beaucoup, mais rien ne brûle.",
+      "questions": [
+        {
+          "question": "Où est l'incendie ?",
+          "indice": "Suis la fumée noire, à gauche, à Recouvrance.",
+          "reponse": "Au premier étage, une mamie appelle au secours. En bas, un pompier arrose et un autre… applaudit.",
+          "x": 906,
+          "y": 2363,
+          "r": 175
+        },
+        {
+          "question": "À quoi ressemblait la vie de Kévin, avant ?",
+          "indice": "Au port de commerce, devant la caserne. Lis bien la façade.",
+          "reponse": "« 412 jours sans feu ». Kévin attend, assis, les yeux dans le vide. Il voulait tellement servir à quelque chose.",
+          "x": 7488,
+          "y": 4075,
+          "r": 130
+        },
+        {
+          "question": "Qu'est-il allé acheter ?",
+          "indice": "Le long du train, côté port, il y a une pompe.",
+          "reponse": "Trois bidons d'essence, avec des lunettes de soleil. Son camion roule pourtant au gazole.",
+          "x": 8219,
+          "y": 3683,
+          "r": 130
+        },
+        {
+          "question": "Par quoi a-t-il commencé ?",
+          "indice": "À Recouvrance, le long du tramway, du côté de la tour Tanguy.",
+          "reponse": "Par une poubelle. L'allumette est encore dans sa main.",
+          "x": 3194,
+          "y": 2904,
+          "r": 130
+        },
+        {
+          "question": "Qu'a-t-il gagné ?",
+          "indice": "Rue Jean Jaurès, au-dessus de l'agility, il y a une cérémonie.",
+          "reponse": "Une médaille de « Héros du mois », remise par le maire. Il y a pris goût.",
+          "x": 7802,
+          "y": 1298,
+          "r": 130
+        },
+        {
+          "question": "Qui a tout vu ?",
+          "indice": "Au bord de la Penfeld, non loin de la baleine. Le témoin n'est pas bien grand.",
+          "reponse": "Un enfant. Il a pris Kévin en photo, l'allumette à la main. Le policier n'en revient pas.",
+          "x": 5156,
+          "y": 3213,
+          "r": 130
+        },
+        {
+          "question": "Comment l'histoire se termine-t-elle pour Kévin ?",
+          "indice": "Au port de commerce, près des conteneurs. Cherche encore de la fumée.",
+          "reponse": "Il a mis le feu à son propre pantalon. Il court vers le tonneau d'eau, et la police court derrière lui.",
+          "x": 6138,
+          "y": 4690,
+          "r": 130
+        }
+      ],
+      "recit": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "thon",
+      "titre": "L'arme du crime",
+      "niveau": "Difficile",
+      "icone": "thon.svg",
+      "intro": "Le corps de Yann, champion de pêche, flotte dans le port. Il a une énorme bosse sur la tête. La police cherche l'arme partout.",
+      "morale": "Le rapport officiel indique : « Arme du crime introuvable. Déjeuner excellent. »",
+      "questions": [
+        {
+          "question": "Où a-t-on repêché Yann ?",
+          "indice": "Contre le quai du port de commerce, près du bateau aux moutons.",
+          "reponse": "Il flotte sur le dos. Un pêcheur l'a accroché avec sa ligne. C'était sa plus grosse prise.",
+          "x": 7480,
+          "y": 4900,
+          "r": 140
+        },
+        {
+          "question": "Avec quoi l'a-t-on frappé ?",
+          "indice": "Un peu au-dessus, sur le quai. L'arme est plus grosse que tu ne le penses.",
+          "reponse": "Avec un thon entier, surgelé, dur comme du bois. Morgane le tient encore à deux mains.",
+          "x": 7740,
+          "y": 4659,
+          "r": 130
+        },
+        {
+          "question": "Qu'est-ce que Morgane reprochait à Yann ?",
+          "indice": "À droite du port de commerce, on remet des prix.",
+          "reponse": "Yann a gagné le concours de pêche. Morgane est deuxième, et elle a horreur de ça.",
+          "x": 9048,
+          "y": 4204,
+          "r": 130
+        },
+        {
+          "question": "Yann avait-il gagné honnêtement ?",
+          "indice": "À gauche du commissariat, quelqu'un s'occupe d'un poisson d'une drôle de façon.",
+          "reponse": "Pas du tout ! Il remplissait son poisson de billes de plomb. Morgane l'avait compris.",
+          "x": 7195,
+          "y": 4312,
+          "r": 130
+        },
+        {
+          "question": "Comment le corps est-il arrivé jusqu'à l'eau ?",
+          "indice": "Entre les conteneurs et la maison du couple qui se dispute. Deux pieds dépassent.",
+          "reponse": "Dans une brouette, sous une bâche. Il y a des traces, et un chat très intéressé.",
+          "x": 5876,
+          "y": 4555,
+          "r": 130
+        },
+        {
+          "question": "Où est passée l'arme du crime ?",
+          "indice": "Suis l'odeur, à droite du port, sous les conteneurs. Les enquêteurs sont déjà sur place.",
+          "reponse": "Au barbecue. Les policiers se régalent : ils sont en train de manger la preuve. Morgane leur propose une deuxième part.",
+          "x": 9088,
+          "y": 3781,
+          "r": 130
+        }
+      ],
+      "recit": [
+        3,
+        2,
+        1,
+        4,
+        0,
+        5
+      ]
+    },
+    {
+      "id": "tresor",
+      "titre": "Le trésor de Barbe-Molle",
+      "niveau": "Très difficile",
+      "icone": "tresor.svg",
+      "intro": "Anne, dernière descendante du pirate Barbe-Molle, vient de déterrer son coffre. Trois siècles d'attente. Elle l'ouvre… et se met à pleurer.",
+      "morale": "La recette de Barbe-Molle a fait le tour du Finistère. Son secret : une pincée de sel, et ne jamais prêter sa poêle.",
+      "questions": [
+        {
+          "question": "Où le coffre a-t-il été déterré ?",
+          "indice": "Au bord de la rade, juste au-dessus du port du château.",
+          "reponse": "Pas d'or : une recette ! 250 g de farine, 4 œufs… Anne est effondrée.",
+          "x": 5318,
+          "y": 4569,
+          "r": 130
+        },
+        {
+          "question": "La carte était en quatre morceaux. Où était le premier ?",
+          "indice": "À Recouvrance, chez un marchand de vieilles choses.",
+          "reponse": "Entre les pages d'un vieux livre. Anne n'en revient pas.",
+          "x": 1733,
+          "y": 3235,
+          "r": 130
+        },
+        {
+          "question": "Un autre morceau servait à quelque chose de très utile. À quoi ?",
+          "indice": "Dans un café près de la gare, cherche sous un pied.",
+          "reponse": "À caler une table. Depuis qu'on l'a retiré, le café porte bien son nom.",
+          "x": 8036,
+          "y": 2483,
+          "r": 130
+        },
+        {
+          "question": "Un autre morceau avait pris de la hauteur. Où ?",
+          "indice": "Entre le château et les immeubles du port, un enfant tire sur une ficelle.",
+          "reponse": "Il avait fini en cerf-volant. Anne essaie de l'attraper en sautant.",
+          "x": 5844,
+          "y": 3961,
+          "r": 165
+        },
+        {
+          "question": "Et le dernier ?",
+          "indice": "Au coin du marché. Il sent un peu fort.",
+          "reponse": "Il emballait un poisson. Le chat préférait le contenu.",
+          "x": 5560,
+          "y": 2708,
+          "r": 130
+        },
+        {
+          "question": "Où Anne a-t-elle recollé la carte ?",
+          "indice": "Dans l'immeuble d'Odette la tricoteuse, un peu plus à droite.",
+          "reponse": "Sur le mur de sa chambre. Il y a un grand X, mais où creuser exactement ?",
+          "x": 1626,
+          "y": 2787,
+          "r": 145
+        },
+        {
+          "question": "Qui lui a soufflé la réponse ?",
+          "indice": "Le voisin de palier de Ronan, l'homme aux moutons. Il a des plumes.",
+          "reponse": "Le perroquet de la voisine : « Sous le X ! Kraa ! » Il répète ça depuis trois siècles.",
+          "x": 1743,
+          "y": 1843,
+          "r": 145
+        },
+        {
+          "question": "Finalement, ce trésor valait-il quelque chose ?",
+          "indice": "Tout à droite, dans la rue du vétérinaire. Ça sent bon.",
+          "reponse": "Une fortune ! Les « Crêpes Barbe-Molle » font la queue sur tout le trottoir. Le perroquet tient la caisse.",
+          "x": 8983,
+          "y": 1717,
+          "r": 160
+        }
+      ],
+      "recit": [
+        1,
+        3,
+        2,
+        4,
+        5,
+        6,
+        0,
+        7
+      ]
+    },
+    {
+      "id": "casse",
+      "titre": "Le casse à la ventouse",
+      "niveau": "Très difficile",
+      "icone": "ventouse.svg",
+      "intro": "Trois bandits sortent d'un trou, trempés, un sac vide à la main. Ils ont creusé pendant six mois. Ce n'est pas du tout l'endroit prévu.",
+      "morale": "Le gang des Ventouses a ouvert une entreprise de plomberie. Leur devise : « On finit toujours par arriver quelque part ».",
+      "questions": [
+        {
+          "question": "Où les bandits sont-ils sortis de terre ?",
+          "indice": "Un endroit très humide, devant l'hôtel de ville.",
+          "reponse": "En plein dans les fontaines ! Le sac est vide, les ventouses dégoulinent.",
+          "x": 5857,
+          "y": 1222,
+          "r": 150
+        },
+        {
+          "question": "Quel endroit visaient-ils ?",
+          "indice": "Une vitrine au bord de la Penfeld, sous le peintre qui a perdu son échelle.",
+          "reponse": "La banque. Le coffre est intact, et le gardien dort debout.",
+          "x": 3781,
+          "y": 956,
+          "r": 145
+        },
+        {
+          "question": "Où ont-ils préparé leur coup, et quelle est leur erreur ?",
+          "indice": "Ils habitent à côté du coach. Lis bien ce qu'il y a sur la table.",
+          "reponse": "Le plan est à l'envers ! Ils ont confondu la banque et les fontaines.",
+          "x": 5792,
+          "y": 3030,
+          "r": 145
+        },
+        {
+          "question": "Où se sont-ils équipés ?",
+          "indice": "En haut de la rue de Siam. Trois paires de lunettes noires, c'est discret.",
+          "reponse": "À la quincaillerie : trois pelles, et des ventouses pour le style.",
+          "x": 5530,
+          "y": 1211,
+          "r": 130
+        },
+        {
+          "question": "Où commence leur tunnel ?",
+          "indice": "À gauche de l'hôtel de ville. Un policier leur dit bonjour.",
+          "reponse": "Sous une fausse tente de travaux. Dans cette ville, un trou de plus n'étonne personne.",
+          "x": 5656,
+          "y": 472,
+          "r": 130
+        },
+        {
+          "question": "Qu'ont-ils fait de toute la terre ?",
+          "indice": "Au port de commerce, un enfant est aux anges.",
+          "reponse": "Un château de sable géant ! Le bandit vide ses bas de pantalon, l'air de rien.",
+          "x": 8216,
+          "y": 4564,
+          "r": 130
+        },
+        {
+          "question": "Ils se sont déjà trompés une première fois. Où ?",
+          "indice": "Près du quai de la gare, au milieu des fleurs. Une jardinière lève son râteau.",
+          "reponse": "Dans un parterre. « Pardon madame. » La jardinière croyait à une taupe.",
+          "x": 7552,
+          "y": 3235,
+          "r": 130
+        },
+        {
+          "question": "Comment se sont-ils enfuis ?",
+          "indice": "Ce n'est pas le bateau le plus rapide de la rade. Il a un très long cou.",
+          "reponse": "En pédalo cygne. À trois. Sous le nez de la Marine.",
+          "x": 6931,
+          "y": 5105,
+          "r": 140
+        }
+      ],
+      "recit": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        0,
+        1,
+        7
+      ]
+    },
+    {
+      "id": "ovni",
+      "titre": "L'ovni de la rade",
+      "niveau": "Très difficile",
+      "icone": "ovni.svg",
+      "intro": "Une soucoupe volante s'est posée à Recouvrance. Trois yeux, deux antennes et un grand sourire : que vient-il faire ici ?",
+      "morale": "Sur sa planète, on écoute désormais du biniou en mangeant des frites. Une invasion est prévue pour le prochain festival.",
+      "questions": [
+        {
+          "question": "Où la soucoupe s'est-elle posée ?",
+          "indice": "En bas à gauche, sur la pointe derrière l'arsenal.",
+          "reponse": "Un passant s'enfuit, une savante a déjà coché « OVNI : oui ». Le pilote fait coucou.",
+          "x": 896,
+          "y": 4528,
+          "r": 175
+        },
+        {
+          "question": "Qu'est-ce qui l'a attiré sur Terre ?",
+          "indice": "Rue de la Porte, quelqu'un écoute de la musique beaucoup trop fort.",
+          "reponse": "Un air breton sur un vieux gramophone. Regarde juste au-dessus : la soucoupe écoute.",
+          "x": 2410,
+          "y": 2936,
+          "r": 130
+        },
+        {
+          "question": "Est-il entré légalement ?",
+          "indice": "Au port de commerce. Le formulaire n'était pas prévu pour lui.",
+          "reponse": "Oui, il est passé à la douane ! À la ligne « planète », le douanier a mis deux points d'interrogation.",
+          "x": 8689,
+          "y": 4347,
+          "r": 130
+        },
+        {
+          "question": "Quelqu'un ne l'a pas pris pour un extraterrestre. Qui ?",
+          "indice": "Tout au bout de la rue de la Porte, vers le bas. Il y avait des enfants déguisés.",
+          "reponse": "Une mamie : « Joli costume ! » Il est reparti avec des bonbons.",
+          "x": 1015,
+          "y": 3787,
+          "r": 130
+        },
+        {
+          "question": "Avec quoi a-t-il payé son repas ?",
+          "indice": "Entre la gare et la place de l'amiral. Il avait très faim.",
+          "reponse": "Avec un morceau de Lune. La marchande cherche encore la monnaie.",
+          "x": 7650,
+          "y": 2763,
+          "r": 130
+        },
+        {
+          "question": "Il faisait froid. Qui l'a habillé ?",
+          "indice": "À Recouvrance, on connaît bien cette dame et ses aiguilles.",
+          "reponse": "Odette ! Une marinière sur mesure. Le mouton, lui, a encore froid.",
+          "x": 2041,
+          "y": 3207,
+          "r": 130
+        },
+        {
+          "question": "Pourquoi n'est-il pas reparti tout de suite ?",
+          "indice": "Devant le château. « Ouh là là… », dit un monsieur à casquette.",
+          "reponse": "La soucoupe perd son huile. Au Garage du Coin, on n'a pas la pièce.",
+          "x": 5665,
+          "y": 3691,
+          "r": 145
+        },
+        {
+          "question": "Est-il reparti seul ?",
+          "indice": "Au-dessus de la rade, à gauche. Compte bien les passagers.",
+          "reponse": "Non ! Un mouton a embarqué avec lui. « Kenavo ! »",
+          "x": 2250,
+          "y": 5270,
+          "r": 180
+        }
+      ],
+      "recit": [
+        1,
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "id": "jumelles",
+      "titre": "Le voisin aux jumelles",
+      "niveau": "Très difficile",
+      "icone": "jumelles.svg",
+      "intro": "Léon s'est cassé la jambe. Il passe ses journées à la fenêtre, et ce soir il est sûr d'avoir vu un meurtre. Personne ne le croit.",
+      "morale": "Léon a eu une médaille. Ses voisins ont eu des rideaux.",
+      "questions": [
+        {
+          "question": "D'où Léon surveille-t-il ses voisins ?",
+          "indice": "Dans l'immeuble du port, au premier étage. Il a la jambe dans le plâtre.",
+          "reponse": "Il a tout vu avec ses jumelles, et il appelle la police : « Allô ? »",
+          "x": 6368,
+          "y": 4090,
+          "r": 135
+        },
+        {
+          "question": "Qu'a-t-il vu, exactement ?",
+          "indice": "La maison d'en face, à gauche des conteneurs, au rez-de-chaussée. Ça vole bas.",
+          "reponse": "Bruno et Josiane se disputent dans la cuisine. Il y a des assiettes en l'air, et même un couteau. Après, plus de Josiane.",
+          "x": 5394,
+          "y": 4455,
+          "r": 135
+        },
+        {
+          "question": "Qu'est-ce que Bruno a sorti de chez lui à 22 h ?",
+          "indice": "Devant la maison, un chien le suit de près.",
+          "reponse": "Un tapis très lourd, très long… avec deux pieds qui dépassent.",
+          "x": 5870,
+          "y": 4721,
+          "r": 130
+        },
+        {
+          "question": "Où allait-il avec ce tapis ?",
+          "indice": "De l'autre côté du château, au nord, un policier a trouvé un grand trou.",
+          "reponse": "Il creusait une tombe. Pris sur le fait, la pelle en l'air, il pleure beaucoup. Un peu trop, même.",
+          "x": 4927,
+          "y": 3372,
+          "r": 150
+        },
+        {
+          "question": "Qui y avait-il dans le tapis ?",
+          "indice": "Un peu plus bas à droite du trou, la police l'a déroulé.",
+          "reponse": "Personne ! C'est un mannequin en plastique. Mais alors, où est Josiane ?",
+          "x": 5531,
+          "y": 3853,
+          "r": 130
+        },
+        {
+          "question": "Pourquoi faire croire à un meurtre ?",
+          "indice": "À Recouvrance, près de l'avant du tramway, un guichet promet beaucoup d'argent. Le couple y est encore ensemble.",
+          "reponse": "Pour l'assurance vie : 50 000 €. Ils ont signé tous les deux, avec le même petit sourire.",
+          "x": 2290,
+          "y": 3353,
+          "r": 130
+        },
+        {
+          "question": "Où est la « morte » ?",
+          "indice": "Tout en bas à droite, au bord du quai, à l'ombre.",
+          "reponse": "Sur un transat, un cocktail à la main. Sa valise est prête pour Rio. Pour une morte, elle a bonne mine.",
+          "x": 9193,
+          "y": 4741,
+          "r": 130
+        }
+      ],
+      "recit": [
+        5,
+        1,
+        0,
+        2,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "id": "evades",
+      "titre": "Les évadés de Pontaniou",
+      "niveau": "Très difficile",
+      "icone": "evades.svg",
+      "intro": "À la prison de Pontaniou, l'appel du matin a été très court : il manque Dédé, Nino et deux petites cuillères.",
+      "morale": "Dédé et Nino ont repris leur cellule. Le trou a été gardé : il sert d'aération, et les gardiens ont récupéré leurs cuillères.",
+      "questions": [
+        {
+          "question": "D'où se sont-ils échappés ?",
+          "indice": "Tout au bout de Recouvrance, près de l'eau. Il y a des barreaux et un gardien qui crie.",
+          "reponse": "L'affiche de Brest cachait un trou dans le mur. Dans le lit, il n'y a qu'un ballon avec un sourire dessiné.",
+          "x": 1374,
+          "y": 4296,
+          "r": 135
+        },
+        {
+          "question": "Comment ont-ils creusé ?",
+          "indice": "Sous la pelouse interdite, à côté de la prison.",
+          "reponse": "À la petite cuillère ! Dédé creuse, Nino porte le seau. Ils y ont passé trois ans.",
+          "x": 1406,
+          "y": 4701,
+          "r": 165
+        },
+        {
+          "question": "Leur tunnel a fait des dégâts. Où ?",
+          "indice": "Dans la cour du château, le sol n'a pas tenu.",
+          "reponse": "La cour s'est fissurée et une voiture est tombée dans le trou. Son propriétaire est inconsolable.",
+          "x": 3330,
+          "y": 4528,
+          "r": 160
+        },
+        {
+          "question": "Que faisaient-ils de toute cette terre ?",
+          "indice": "Rue de la Porte, deux hommes en rayures se promènent d'un air innocent.",
+          "reponse": "Ils la vidaient en secouant leurs pantalons pendant la promenade. Les petits tas les suivent partout.",
+          "x": 1391,
+          "y": 3622,
+          "r": 130
+        },
+        {
+          "question": "Où est passé Nino, le plus rond des deux ?",
+          "indice": "Près du quai de la gare, deux religieuses ont l'air bizarre. L'une a une moustache.",
+          "reponse": "Déguisé en bonne sœur, avec Dédé. Le voile cache tout, sauf la barbe. Leur pyjama rayé traîne encore par terre.",
+          "x": 8925,
+          "y": 2659,
+          "r": 130
+        },
+        {
+          "question": "Où Dédé a-t-il fini par ressortir ?",
+          "indice": "Il a creusé un deuxième tunnel, au port de commerce. Mauvais calcul.",
+          "reponse": "Pile devant le commissariat. Les menottes étaient déjà ouvertes.",
+          "x": 7526,
+          "y": 4283,
+          "r": 150
+        }
+      ],
+      "recit": [
+        1,
+        3,
+        0,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": "goeland",
+      "titre": "Le grand complot",
+      "niveau": "Diabolique",
+      "icone": "goeland.svg",
+      "intro": "Toutes les frites de Brest ont disparu : trois cents kilos, d'un coup. La police a envoyé son meilleur inspecteur. Méfie-toi de lui. Méfie-toi de tout le monde.",
+      "morale": "Le chef des goélands n'a jamais été attrapé. Reprends les autres enquêtes : à ton avis, qui a dévoré les miettes du kouign-amann ? Et ce goéland, à côté du coach endormi, que faisait-il là ?",
+      "questions": [
+        {
+          "question": "Où a eu lieu le vol ?",
+          "indice": "Au port. Deux bacs portent le même mot.",
+          "reponse": "« VIDE » et « VIDE ». Le friturier aux cheveux blancs est en larmes.",
+          "x": 8309,
+          "y": 4340,
+          "r": 160
+        },
+        {
+          "question": "Le friturier parlait trop fort au téléphone. Qui l'a entendu ?",
+          "indice": "Près du buffet de la gare. Ne regarde pas les gens, regarde ce qu'il y a autour.",
+          "reponse": "Deux yeux dans une poubelle ! L'espion a tout noté : trois cents kilos de frites.",
+          "x": 6650,
+          "y": 3592,
+          "r": 130
+        },
+        {
+          "question": "Quelqu'un surveille toute la ville. Où est son repaire ?",
+          "indice": "Dans la rangée de la boulangerie. Il suit de près les affaires des autres.",
+          "reponse": "Un goéland en haut-de-forme ! Au mur : le billet, le kouign-amann, la coupe, le mouton, la baleine, le homard. Il sait tout.",
+          "x": 5111,
+          "y": 567,
+          "r": 145
+        },
+        {
+          "question": "Où a-t-il formé ses troupes ?",
+          "indice": "Près d'une grue, au bout des voies. Les élèves sont très attentifs.",
+          "reponse": "Au tableau : « 1. Faire diversion. 2. Jouer les policiers. 3. Tout emporter. »",
+          "x": 7174,
+          "y": 4099,
+          "r": 145
+        },
+        {
+          "question": "Étape 2 : jouer les policiers. Où se sont-ils changés ?",
+          "indice": "Sous l'immeuble du coach, à côté d'une armoire en fer.",
+          "reponse": "Trois goélands empilés dans un imperméable. Le plus haut a mis la fausse moustache.",
+          "x": 5426,
+          "y": 2954,
+          "r": 130
+        },
+        {
+          "question": "Étape 1 : qui a servi de diversion ?",
+          "indice": "Au bas de la rue de Siam. Les oiseaux tournent.",
+          "reponse": "Un mangeur de glace, attaqué de partout. Le friturier a lâché ses frites pour courir l'aider.",
+          "x": 4798,
+          "y": 2103,
+          "r": 130
+        },
+        {
+          "question": "Et la police, où mène-t-elle l'enquête ?",
+          "indice": "Près du clocher, à un passage piéton. Regarde ses pieds.",
+          "reponse": "« Krii… hum. Police. » L'inspecteur, c'est eux ! Pendant l'interrogatoire, les autres vident la friterie.",
+          "x": 6886,
+          "y": 2215,
+          "r": 130
+        },
+        {
+          "question": "Comment trois cents kilos de frites ont-ils traversé la ville ?",
+          "indice": "À Recouvrance, un chargement porte une étiquette un peu trop honnête.",
+          "reponse": "Dans une charrette marquée « Poisson (vraiment) », tirée par trois goélands.",
+          "x": 1560,
+          "y": 3460,
+          "r": 140
+        },
+        {
+          "question": "Où est le butin, et qui en profite ?",
+          "indice": "Entouré d'eau, loin des curieux. Il porte une couronne, maintenant.",
+          "reponse": "Au bout de la jetée, le chef trône sur une montagne de frites. Longue vie au roi de Brest.",
+          "x": 6063,
+          "y": 5137,
+          "r": 135
+        }
+      ],
+      "recit": [
+        2,
+        1,
+        3,
+        4,
+        6,
+        5,
+        0,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "corbeau",
+      "titre": "Le corbeau de Brest",
+      "niveau": "Diabolique",
+      "icone": "corbeau.svg",
+      "intro": "Les crimes se multiplient, et une même silhouette est là à chaque fois : un chapeau, un carnet, un corbeau sur l'épaule. Quelqu'un tire les ficelles.",
+      "morale": "Agathe écrit la suite en prison. Le corbeau a eu son fromage. Il l'a laissé tomber, bien sûr.",
+      "questions": [
+        {
+          "question": "Soizic, la crêpière, a reçu une lettre avant son crime. Où la lit-elle ?",
+          "indice": "Au pied de l'église, un oiseau noir vient de passer.",
+          "reponse": "« Vengez-toi ! » Les lettres sont découpées dans des journaux. Le facteur avait des plumes.",
+          "x": 6232,
+          "y": 2315,
+          "r": 130
+        },
+        {
+          "question": "Qui fabrique ces lettres anonymes ?",
+          "indice": "Au premier étage d'un immeuble de Recouvrance, on joue des ciseaux.",
+          "reponse": "Agathe, la romancière. Elle découpe, elle colle, et son corbeau attend la livraison.",
+          "x": 986,
+          "y": 3421,
+          "r": 135
+        },
+        {
+          "question": "Pourquoi fait-elle une chose pareille ?",
+          "indice": "En haut du marché, au bord de la Penfeld, une machine à écrire et un homme en blanc très désagréable.",
+          "reponse": "Son éditeur trouve son roman « ennuyeux ! ». Agathe a donc décidé de provoquer de vrais crimes, pour avoir de meilleures idées.",
+          "x": 4494,
+          "y": 2374,
+          "r": 130
+        },
+        {
+          "question": "Combien de lettres a-t-elle envoyées ?",
+          "indice": "À Recouvrance, près de la Penfeld, elle a les bras pleins devant une boîte.",
+          "reponse": "Sept lettres, sept timbres. Une par affaire : la crêpe, la chute, les égouts, le feu, le thon, le voisin et les évadés.",
+          "x": 3263,
+          "y": 3086,
+          "r": 130
+        },
+        {
+          "question": "Et l'éditeur, qu'est-il devenu ?",
+          "indice": "Sous le pont de Recouvrance, la littérature a encore frappé.",
+          "reponse": "Il est mort, enseveli sous une pile de livres. C'est le huitième crime, et celui-là, Agathe l'a fait toute seule.",
+          "x": 3522,
+          "y": 2560,
+          "r": 145
+        },
+        {
+          "question": "Son livre a-t-il eu du succès ?",
+          "indice": "Devant la gare, il y a la queue.",
+          "reponse": "« 7 crimes à Brest » : un triomphe ! Même la police fait la queue pour une dédicace.",
+          "x": 8525,
+          "y": 2869,
+          "r": 155
+        },
+        {
+          "question": "Qui a fini par la dénoncer ?",
+          "indice": "Sur la rive de Recouvrance, au pied du pont. Lis la dernière lettre.",
+          "reponse": "Son propre corbeau ! Il a livré une lettre de trop : « C'est Agathe ». Prix de la trahison : un fromage.",
+          "x": 3746,
+          "y": 2821,
+          "r": 130
+        }
+      ],
+      "recit": [
+        2,
+        1,
+        3,
+        0,
+        4,
+        5,
+        6
+      ]
+    }
+  ]
+}</script>
+<script src="carte/static/enquetes/enquetes.js"></script>
+</body>
+</html>

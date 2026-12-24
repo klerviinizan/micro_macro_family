@@ -1,35 +1,42 @@
-# BREST à la loupe : le site Django
+# BREST à la loupe : les vingt-quatre enquêtes
 
-Une petite application Django qui affiche la carte « BREST à la loupe ».
-On peut se déplacer en glissant, zoomer (molette, deux doigts, boutons + et −)
-et ouvrir la liste « Que chercher ? » pour les indices et les solutions.
+Le jeu d'enquêtes sur la grande carte de Brest, en site Django.
+
+**Pour jouer tout de suite, sans rien installer :** dézippez le dossier, puis
+double-cliquez sur `OUVRIR-LE-JEU.html`.
+
+Le jeu est entièrement statique : pas de base de données, pas de compte. L'avancement et les
+jetons de couleur restent dans le navigateur de chaque joueur, donc vous pouvez le partager librement.
 
 ```
-brest-django/
+brest-enquetes/
+├── OUVRIR-LE-JEU.html     ← le jeu, à ouvrir par double-clic
 ├── manage.py              ← l'outil de Django
 ├── requirements.txt       ← les paquets à installer
 ├── config/                ← réglages du site (settings.py, urls.py, wsgi.py)
 └── carte/                 ← l'application
-    ├── views.py           ← la page d'accueil + la liste des scènes cachées
-    ├── templates/carte/index.html
-    └── static/carte/      ← la carte (brest.svg), le style et le JavaScript
+    ├── templates/carte/enquetes.html   ← la page du jeu (accueil du site)
+    ├── static/enquetes/                ← le jeu : textes, carte, icônes
+    ├── templates/carte/index.html      ← la première affiche (adresse /affiche/)
+    ├── static/carte/
+    └── enigmes.json                    ← les 4 énigmes de la première affiche
 ```
 
 ---
 
 ## 0. L'essayer sur votre ordinateur (facultatif)
 
-Il faut Python 3.10 ou plus. Dans un terminal, dans le dossier `brest-django` :
+Il faut Python 3.10 ou plus. Dans un terminal, dans le dossier `brest-enquetes` :
 
 ```bash
 python -m venv .venv
 # Windows :  .venv\Scripts\activate      Mac / Linux :  source .venv/bin/activate
 pip install -r requirements.txt
-python manage.py collectstatic --noinput
 python manage.py runserver
 ```
 
 Ouvrez http://127.0.0.1:8000 dans le navigateur. `Ctrl + C` pour arrêter.
+Si une ancienne version du site tourne déjà, arrêtez-la d'abord : sinon c'est elle qui s'affiche.
 
 ---
 
@@ -42,7 +49,7 @@ Django, c'est pour ça qu'on utilise ensuite PythonAnywhere.)
 2. En haut à droite, **+** puis **New repository**.
    Nom : `brest-a-la-loupe`. Laissez **Public**. Ne cochez rien d'autre. **Create repository**.
 3. Sur la page qui s'affiche, cliquez le lien **uploading an existing file**.
-4. Dézippez `brest-django.zip`, ouvrez le dossier `brest-django`, sélectionnez
+4. Dézippez `brest-enquetes.zip`, ouvrez le dossier `brest-enquetes`, sélectionnez
    **tout son contenu** (pas le dossier lui-même) et glissez-le dans la page.
    Attendez que tous les fichiers apparaissent, puis **Commit changes**.
 
@@ -146,5 +153,58 @@ visiteur suivant attend environ une minute.
 
 ---
 
-## Modifier les indices
-Les titres, indices et positions des 4 scènes cachées sont dans `carte/views.py`.
+## Les enquêtes (page d'accueil)
+
+L'accueil contient la grande carte et les vingt-quatre enquêtes. Tout est dans
+`carte/static/enquetes/` :
+
+- `enquetes.json` : les textes. Chaque question a une `question`, un `indice`, une
+  `reponse`, et la position de la réponse sur la carte (`x`, `y`, et `r` pour le rayon
+  accepté), sur une carte de 9600 × 6000. `recit` donne l'ordre des scènes pour le
+  résumé final (la première question porte le numéro 0).
+- `tuiles/` : la carte, découpée en images à trois niveaux de zoom.
+- `icones/` : les dessins du menu.
+
+`OUVRIR-LE-JEU.html` contient sa propre copie des textes : après un changement dans
+`enquetes.json`, il garde les anciens.
+
+En ligne, après un changement, relancez `python manage.py collectstatic --noinput`.
+
+---
+
+## Changer la première affiche (page /affiche/)
+
+Tout se règle dans **`carte/enigmes.json`** :
+
+```json
+{
+  "carte": "carte/ma-carte.png",
+  "enigmes": [
+    {
+      "titre": "Le goéland voleur",
+      "indice": "Il chipe une crêpe sur un quai de la marina.",
+      "solution": "carte/solutions/goeland.png",
+      "x": 1297, "y": 1060
+    }
+  ]
+}
+```
+
+- **Utiliser votre propre image de carte (PNG ou JPG)** : copiez-la dans
+  `carte/static/carte/` (par ex. `ma-carte.png`) et écrivez `"carte": "carte/ma-carte.png"`.
+  Une carte SVG marche aussi (`"carte/brest.svg"`).
+- **Images de solution** : mettez une image par énigme dans
+  `carte/static/carte/solutions/`, avec la solution déjà entourée (un recadrage
+  fait avec n'importe quel logiciel de dessin suffit). Indiquez son nom dans `"solution"`.
+- **`x` et `y`** (facultatifs) : position de la solution sur la carte, en pixels
+  de l'image (ouvrez la carte dans Paint ou GIMP : la position du curseur
+  s'affiche en bas). S'ils sont là, la fiche propose « Voir sur la carte », qui
+  zoome dessus et l'entoure. Sans eux, enlevez les deux lignes (et la virgule
+  avant) : la fiche montre seulement l'image.
+- Pour ajouter une énigme, copiez un bloc `{ … }` et séparez les blocs par une virgule.
+
+Attention au format : guillemets droits `"`, une virgule entre deux éléments
+mais pas après le dernier.
+
+Après un changement, relancez `python manage.py collectstatic --noinput`
+sur PythonAnywhere, puis **Reload** sur PythonAnywhere.
