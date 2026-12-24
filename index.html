@@ -1,19 +1,24 @@
-{% load static %}<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>BREST à la loupe : les enquêtes</title>
+<title>Brest à la loupe : les enquêtes</title>
+<meta name="description" content="24 enquêtes à résoudre sur une grande carte de Brest.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'enquetes/enquetes.css' %}?v={{ version }}">
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="manifest" href="appli.webmanifest">
+<link rel="icon" href="appli/icone-192.png">
+<link rel="apple-touch-icon" href="appli/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Brest">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="enquetes.css">
 </head>
 <body>
 <header class="entete"><h1>BREST <span>à la loupe</span> : les enquêtes</h1></header>
-<main class="jeu" id="jeu" data-base="{% static 'enquetes/' %}" data-version="{{ version }}">
+<main class="jeu" id="jeu" data-base="./">
   <div class="scene">
     <div id="vue" class="vue" tabindex="0" role="application" aria-label="Carte de la ville. Glisse pour te déplacer, molette ou pincement pour zoomer, touche un endroit pour répondre.">
       <div id="plan" class="plan"></div>
@@ -31,6 +36,7 @@
   <aside class="volet" id="volet" aria-live="polite">Chargement des enquêtes…</aside>
 </main>
 
-<script src="{% static 'enquetes/enquetes.js' %}?v={{ version }}"></script>
+<script src="enquetes.js"></script>
+<script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("hors-ligne.js").catch(() => {});</script>
 </body>
 </html>
